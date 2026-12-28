@@ -9,6 +9,13 @@ const initial = { ...json("base"), services: json("services") };
 test("Public catalog renders and references local assets", () => {
   const d = clean(initial);
   assert.equal(d.services.length, 15);
+  assert.equal(new Set(d.services.map((x) => x.image)).size, 15);
+  for (const row of d.services) {
+    assert.ok(
+      row.image && row.caption && row.details && row.deliverables && row.brief,
+    );
+    assert.ok(!Object.values(row).join(" ").includes("guru.com"));
+  }
   assert.ok(!JSON.stringify(d.services).includes("://"));
   assert.equal(
     d.projects.find((x) => x.name === "GitSensor").image,

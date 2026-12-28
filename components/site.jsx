@@ -279,6 +279,7 @@ export default function Site({ content, connected }) {
                   onClick={() => {
                     open(x);
                     dialog.current.showModal();
+                    dialog.current.scrollTop = 0;
                   }}
                 >
                   <Visual item={x} />
@@ -301,15 +302,37 @@ export default function Site({ content, connected }) {
           <div className="tiles mt-9">
             {services.slice(0, more ? services.length : 6).map((x, i) => (
               <div key={i} className="flex flex-col items-start">
-                {x.image && <Visual item={x} />}
+                <button
+                  className="group w-full text-left"
+                  aria-label={"View details for " + x.name}
+                  onClick={() => {
+                    open(x);
+                    dialog.current.showModal();
+                    dialog.current.scrollTop = 0;
+                  }}
+                >
+                  <Visual item={x} />
+                </button>
                 <h3 className={x.image ? "mt-5" : ""}>{x.name}</h3>
                 <p>{x.description}</p>
-                <button
-                  onClick={() => ask(x.name)}
-                  className="line-link mt-auto"
-                >
-                  Request a quote
-                </button>
+                <div className="flex gap-5 mt-auto items-center flex-wrap">
+                  <button
+                    className="line-link"
+                    onClick={() => {
+                      open(x);
+                      dialog.current.showModal();
+                      dialog.current.scrollTop = 0;
+                    }}
+                  >
+                    View details
+                  </button>
+                  <button
+                    className="text-sm font-semibold text-neutral-600 hover:text-orange-700"
+                    onClick={() => ask(x.name)}
+                  >
+                    Request a quote
+                  </button>
+                </div>
               </div>
             ))}
           </div>
@@ -452,10 +475,39 @@ export default function Site({ content, connected }) {
                 {item.name}
               </h3>
               <Visual item={item} />
-              <p className="whitespace-pre-line">
-                {item.details || item.summary}
-              </p>
-              <small>{item.stack}</small>
+              {item.description ? (
+                <>
+                  {item.caption && (
+                    <small className="mt-2 block text-neutral-600">
+                      {item.caption}
+                    </small>
+                  )}
+                  <p className="whitespace-pre-line">
+                    {item.details || item.description}
+                  </p>
+                  {item.deliverables && (
+                    <>
+                      <h4 className="font-bold">What you get</h4>
+                      <p className="whitespace-pre-line">{item.deliverables}</p>
+                    </>
+                  )}
+                  {item.brief && (
+                    <>
+                      <h4 className="font-bold">
+                        What to include in your enquiry
+                      </h4>
+                      <p className="whitespace-pre-line">{item.brief}</p>
+                    </>
+                  )}
+                </>
+              ) : (
+                <>
+                  <p className="whitespace-pre-line">
+                    {item.details || item.summary}
+                  </p>
+                  <small>{item.stack}</small>
+                </>
+              )}
               <div className="mt-6 flex gap-3 flex-wrap">
                 {item.url && (
                   <Button asChild>
@@ -467,15 +519,17 @@ export default function Site({ content, connected }) {
                   </Button>
                 )}
                 <Button
-                  variant="outline"
+                  variant={item.description ? "default" : "outline"}
                   onClick={() =>
                     ask(
-                      services.find((x) => x.name.includes(item.name))?.name ||
-                        "Other",
+                      item.description
+                        ? item.name
+                        : services.find((x) => x.name.includes(item.name))
+                            ?.name || "Other",
                     )
                   }
                 >
-                  Discuss a project
+                  {item.description ? "Request a quote" : "Discuss a project"}
                 </Button>
               </div>
             </>

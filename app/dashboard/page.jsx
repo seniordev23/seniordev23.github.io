@@ -163,6 +163,8 @@ function Editor({ section, doc, set, run, busy }) {
                 "description",
                 "summary",
                 "details",
+                "deliverables",
+                "brief",
                 "tools",
                 "work",
                 "highlight",
