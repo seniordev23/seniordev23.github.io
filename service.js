@@ -14,7 +14,7 @@ offers.forEach(([name,desc],i)=>{
 });
 for(const [key,title] of [['parts','Parts inspection'],['fruit','Fruit sorting'],['parcel','Parcel counting']])$('#samples').insertAdjacentHTML('beforeend','<div><b>'+title+'</b><a target="_blank" href="'+key+'-before.html">Before</a><a target="_blank" href="'+key+'-after.html">After</a></div>');
 async function post(route,data){
- await fetch('https://chenggong-li-engineering.chicislet129.chatgpt.site/api/visit',{method:'POST',credentials:'omit',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),keepalive:true})
+ await fetch('https://chenggong-li-engineering.chicislet129.chatgpt.site/api/visit',{method:'POST',credentials:'omit',body:JSON.stringify(data),keepalive:true})
 }
 try{
 const opt=$('#opt'),key='cg-optout';
