@@ -21,6 +21,7 @@ const modal=$('dialog');
 function show(i){
  const [name,cat,summary,detail,outcome,tools,link]=data[i];
  $('dialog div').innerHTML='<div class="category">'+cat+'</div><h2 id="case">'+name+'</h2><strong>'+summary+'</strong><p>'+detail+'</p><p>'+outcome+'</p><div class="tags">'+tools.split(',').map(t=>'<b>'+t+'</b>').join('')+'</div>'+(link?'<div class="actions"><a class="btn" href="https://github.com/seniordev23/'+link+'">View on GitHub</a></div>':'');
+ if(i===7)$('dialog h2').insertAdjacentHTML('afterend','<a href="gitsensor.png" target="_blank" rel="noopener"><img class="preview" src="gitsensor.png" alt="GitSensor sample audit"></a>');
  if(web[i]){
  const [src,url]=web[i];
  $('dialog h2').insertAdjacentHTML('afterend','<a href="'+src+'.jpg" target="_blank"><img class="preview" src="'+src+'.jpg" alt="'+name+' screenshot"></a><small>'+(i===4?'Official Houdini documentation · ':'')+'Select screenshot to enlarge</small>');
@@ -37,7 +38,7 @@ function render(filter){
  [1,3,6,4,7,2,0,5].forEach(i=>{const [name,cat,summary]=data[i];
  if(filter!=='All'&&filter!==cat)return;
  let card=document.createElement('button');card.className='card';card.innerHTML='<canvas aria-hidden="true" width="900" height="580" class="cover"></canvas><div class="category">'+cat+'</div><h3>'+name+'</h3><p>'+summary+'</p><div class="more">View project</div>';
- card.onclick=()=>show(i);$('.cards').append(card);if(web[i])card.firstChild.outerHTML='<img class="cover" src="'+web[i][0]+'.jpg" alt="'+name+(i===4?' documentation':' website')+'">';else if([2,7].includes(i))card.firstChild.outerHTML='<div class="cover photo pic'+(i===7?0:2)+'"></div>';else paint(card.firstChild,i);if(web[i])card.querySelector(".category").textContent=cat+" / "+(i===4?"Official docs":new URL(web[i][1]).hostname.replace("www.",""))
+ card.onclick=()=>show(i);$('.cards').append(card);if(web[i])card.firstChild.outerHTML='<img class="cover" src="'+web[i][0]+'.jpg" alt="'+name+(i===4?' documentation':' website')+'">';else if(i===7)card.firstChild.outerHTML='<img class="cover" src="gitsensor.png" alt="GitSensor YOLO audit with sample gear annotations">';else if(i===2)card.firstChild.outerHTML='<div class="cover photo pic'+(i===7?0:2)+'"></div>';else paint(card.firstChild,i);if(web[i])card.querySelector(".category").textContent=cat+" / "+(i===4?"Official docs":new URL(web[i][1]).hostname.replace("www.",""))
  })
 }
 document.querySelectorAll('.filters button').forEach(b=>b.onclick=()=>{$('.filters [aria-pressed=true]').setAttribute('aria-pressed',false);b.setAttribute('aria-pressed',true);render(b.textContent)});
