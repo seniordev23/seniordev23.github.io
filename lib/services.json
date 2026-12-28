@@ -1,0 +1,77 @@
+[
+  {
+    "name": "GitSensor dataset audit",
+    "description": "Check YOLO labels, duplicate images, invalid boxes and train/validation overlap before training. Get a file-by-file HTML report and machine-readable JSON.",
+    "image": "/gitsensor.png"
+  },
+  {
+    "name": "Face recognition & ID checks",
+    "description": "Build a consent-based enrollment workflow that compares a live face with an ID photo. Include liveness checks and an admin review panel.",
+    "image": "/services.png"
+  },
+  {
+    "name": "YOLO video analytics",
+    "description": "Detect and track objects across frames, count activity in custom zones and export events with class and tracking IDs.",
+    "image": "/services.png"
+  },
+  {
+    "name": "Document AI & support",
+    "description": "Turn a private document collection into a searchable assistant or connect a Telegram support bot to your existing ticket workflow.",
+    "image": ""
+  },
+  {
+    "name": "Python backend development",
+    "description": "Build Django or FastAPI services with database design, request validation and recovery from provider outages.",
+    "image": ""
+  },
+  {
+    "name": "Web3 integrations",
+    "description": "Compare cross-chain swap routes, track transactions and show staking balances and rewards from smart contracts.",
+    "image": ""
+  },
+  {
+    "name": "Card & tile recognition",
+    "description": "Identify playing cards and mahjong tiles in images using YOLO, OpenCV, Python and C++. Tailor the detector to your deck and camera setup.",
+    "image": ""
+  },
+  {
+    "name": "Panorama stitching",
+    "description": "Combine overlapping photos into wide panoramas. Choose finished images or a desktop application with controls for your workflow.",
+    "image": ""
+  },
+  {
+    "name": "Watermark removal software",
+    "description": "Build a desktop tool to remove outdated overlays from images you own or have permission to modify.",
+    "image": ""
+  },
+  {
+    "name": "Mobile liveness checks",
+    "description": "Add guided camera capture and anti-spoofing checks to an iPhone or Android onboarding flow.",
+    "image": ""
+  },
+  {
+    "name": "Music apps for iOS & Android",
+    "description": "Develop a cross-platform music app with React Native, from the library and track list to the playback screen.",
+    "image": ""
+  },
+  {
+    "name": "Mobile app development",
+    "description": "Build and maintain iPhone and Android apps with a shared React Native codebase and API integration.",
+    "image": ""
+  },
+  {
+    "name": "OCR & document capture",
+    "description": "Extract text from scanned files or phone camera images with Tesseract. Add review and export workflows for desktop or mobile.",
+    "image": ""
+  },
+  {
+    "name": "Custom AI & machine learning",
+    "description": "Build an image processing or object detection model around your examples and evaluate it against representative test cases.",
+    "image": ""
+  },
+  {
+    "name": "Python desktop tools",
+    "description": "Replace repetitive data collection and processing steps with a PyQt or Tkinter application for your team.",
+    "image": ""
+  }
+]

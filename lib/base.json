@@ -1,0 +1,159 @@
+{
+  "profile": {
+    "name": "ChengGong Li",
+    "title": "Senior Software Engineer",
+    "location": "Shenyang, China",
+    "bio": "I’m a former CTO with 12+ years in software engineering. I build Python backends, applied AI systems, and Web3 infrastructure.",
+    "highlight": "I led backend development at two Web3 companies, including one whose platform processed 9 million swaps."
+  },
+  "projects": [
+    {
+      "name": "GitSensor",
+      "category": "AI / ML",
+      "summary": "Catch invalid YOLO labels, split leakage, and duplicate images before training.",
+      "details": "Run a local audit through a Windows app or command line. GitSensor produces an HTML report for review and JSON for automated checks.\n\nAcross three synthetic test sets, GitSensor flagged all 12 seeded problems in 180 images. The reports distinguish errors from findings that need human review.",
+      "stack": "Python,Pillow,YOLO",
+      "url": "https://github.com/seniordev23/gitsensor-yolo-auditor",
+      "image": "/gitsensor.png"
+    },
+    {
+      "name": "GhostyCash",
+      "category": "Web3",
+      "summary": "Quote, order, and tracking APIs for a platform that processed over $300 million in swaps.",
+      "details": "I led backend development and built Django REST endpoints for the full swap lifecycle. Users could request a quote, place an order, and follow its progress.\n\nI also connected a staking dashboard to smart contracts with wagmi so users could check balances, deposits, and rewards.",
+      "stack": "Django REST Framework,Python,wagmi",
+      "url": "https://ghosty.cash",
+      "image": "/ghosty.jpg"
+    },
+    {
+      "name": "MuteSwap",
+      "category": "Backend",
+      "summary": "A Telegram support assistant with product search and a handoff to human support.",
+      "details": "I split product documentation into passages and indexed MiniLM embeddings in ChromaDB. A FastAPI endpoint connected Telegram to LangChain and OpenAI.\n\nFor requests that needed human follow-up, I built a ticket workflow to gather order details. I also added wallet address checks, rate limits, and circuit breakers to swap APIs.",
+      "stack": "FastAPI,LangChain,ChromaDB,OpenAI",
+      "url": "https://muteswap.com",
+      "image": "/mute.jpg"
+    },
+    {
+      "name": "Makeabl",
+      "category": "AI / ML",
+      "summary": "Facial recognition and background removal for guest photography.",
+      "details": "As CTO I built Python and Django services for facial recognition and background removal. I worked with frontend engineers to bring both features into the application.\n\nI designed PostgreSQL and MySQL schemas and supported deployment behind Nginx.",
+      "stack": "Python,Django,PostgreSQL,Nginx",
+      "url": "https://www.makeabl.com/",
+      "image": "/makeabl.jpg"
+    },
+    {
+      "name": "HoudiniSwap",
+      "category": "Web3",
+      "summary": "Compare cross-chain swap routes to find lower fees across liquidity providers.",
+      "details": "I built a quote engine that compared fees across available routes. This gave users a way to evaluate costs before placing a swap.\n\nI also integrated staking contracts so users could track their token deposits and rewards.",
+      "stack": "Cross-chain swaps,Smart contracts,Staking",
+      "url": "https://houdini.com/",
+      "image": "/docs.jpg"
+    },
+    {
+      "name": "Live Camera Analytics",
+      "category": "AI / ML",
+      "summary": "Track moving objects and count them within custom zones in a live video feed.",
+      "details": "I combined YOLO detections with DeepSORT tracking in OpenCV. Tracking IDs link detections across frames so the system can follow individual objects as they move.\n\nEach event records a zone, object class, and tracking ID. This makes the output useful for downstream analysis without reviewing the full video.",
+      "stack": "Python,OpenCV,YOLO,DeepSORT",
+      "url": "",
+      "image": "/services.png"
+    },
+    {
+      "name": "Offline Multilingual RAG",
+      "category": "AI / ML",
+      "summary": "Search private documents and get answers with citations, entirely on local hardware.",
+      "details": "Documents can change without the whole collection needing a rebuild. The indexer processes only new or modified files, converts passages into BGE-M3 embeddings, and stores them in Qdrant. Ollama generates answers from the retrieved passages.\n\nI added 13 tests covering language handling, embedding failures, and OCR fallback from GPU to CPU.",
+      "stack": "Python,Qdrant,Ollama,BGE-M3",
+      "url": "https://github.com/seniordev23/RAG-offline",
+      "image": ""
+    },
+    {
+      "name": "Offline PDF Summarizer",
+      "category": "Backend",
+      "summary": "Process digital and scanned PDFs in batches with a local language model.",
+      "details": "I built a Python tool that extracts document metadata and summaries. It uses PyMuPDF for digital documents and Tesseract OCR for scans.\n\nEach document gets its own JSON output. A batch report identifies failures so users can retry individual documents without losing completed results.",
+      "stack": "Python,PyMuPDF,Tesseract,Ollama",
+      "url": "https://github.com/seniordev23/PDF-summarizer",
+      "image": ""
+    }
+  ],
+  "skills": [
+    {
+      "area": "Backend engineering",
+      "tools": "Python, Django REST Framework, FastAPI, Flask, Node.js, PostgreSQL, Redis"
+    },
+    {
+      "area": "Generative AI",
+      "tools": "LangChain, OpenAI API, Sentence Transformers, ChromaDB, Qdrant, Ollama"
+    },
+    {
+      "area": "Computer vision",
+      "tools": "PyTorch, OpenCV, YOLO, DeepSORT, OCR"
+    },
+    {
+      "area": "Web3",
+      "tools": "Solidity, wagmi, viem, smart contracts, staking, cross-chain swaps"
+    },
+    {
+      "area": "Infrastructure",
+      "tools": "Docker, Nginx, Jenkins, AWS, Azure, Google Cloud"
+    },
+    {
+      "area": "Education",
+      "tools": "B.S. in Computer Science, Shenyang Ligong University · 2009–2013"
+    }
+  ],
+  "experience": [
+    {
+      "dates": "Mar 2024 – Jul 2026",
+      "company": "MuteSwap",
+      "role": "Backend & AI Chatbot Developer",
+      "work": "Built a retrieval-based support assistant and cross-chain APIs alongside my role at GhostyCash."
+    },
+    {
+      "dates": "May 2023 – Jul 2026",
+      "company": "GhostyCash",
+      "role": "Lead Backend Developer",
+      "work": "Led backend engineering for swap orders, quotes, and transaction tracking. Integrated staking contracts into a user dashboard."
+    },
+    {
+      "dates": "Jan 2022 – Apr 2023",
+      "company": "HoudiniSwap",
+      "role": "Lead Backend Developer",
+      "work": "Built a route comparison engine for cross-chain trading and integrated staking contracts."
+    },
+    {
+      "dates": "Jan 2018 – Dec 2021",
+      "company": "Makeabl",
+      "role": "Chief Technology Officer",
+      "work": "Built facial recognition and background removal services, designed database schemas, and helped deploy image processing services behind Nginx."
+    },
+    {
+      "dates": "Aug 2016 – Jan 2018",
+      "company": "Ausfinex",
+      "role": "Lead AI/ML Developer",
+      "work": "Combined document OCR and facial recognition in a Django and React identity verification workflow."
+    },
+    {
+      "dates": "Before Aug 2016",
+      "company": "Zyfesco",
+      "role": "Full-Stack Developer",
+      "work": ""
+    }
+  ],
+  "testimonials": [],
+  "seo": {
+    "title": "ChengGong Li | Senior Software Engineer",
+    "description": "Explore ChengGong Li’s projects in applied AI, computer vision, mobile apps, Python and Web3. Based in Shenyang, China."
+  },
+  "settings": {
+    "email": "chenggong.meta@gmail.com",
+    "github": "https://github.com/seniordev23",
+    "telegram": "https://t.me/ai2026meta",
+    "linkedin": "",
+    "resume": "/ChengGong-Li.pdf"
+  }
+}
